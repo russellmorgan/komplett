@@ -8,6 +8,9 @@
     transition: none;
   }
 }
+html {
+  scrollbar-width: none; /* the page still scrolls; just no visible bar */
+}
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -1057,7 +1060,11 @@ textarea.title-input {
     inset: var(--titlebar) 0 0;
     z-index: 30;
     overflow-y: auto;
+    scrollbar-width: none; /* still scrolls; just no visible bar */
     border-radius: 0;
+  }
+  .note-field {
+    display: none;
   }
 }
 

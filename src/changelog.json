@@ -1,8 +1,12 @@
 [
   {
     "version": "0.15",
-    "date": "2026-11-12",
-    "changes": ["Press F on the timer to turn focus mode on or off."]
+    "date": "2026-12-03",
+    "changes": [
+      "Press F on the timer to turn focus mode on or off.",
+      "On phones and narrow windows, task details no longer show the note field, leaving more room for the rest.",
+      "Scroll bars are hidden for a cleaner look. You can still scroll as before."
+    ]
   },
   {
     "version": "0.14",

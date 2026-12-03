@@ -257,7 +257,7 @@ export function TaskDetail({
           </label>
         )}
       </div>
-      <label className="field">
+      <label className="field note-field">
         <span>Note</span>
         <textarea
           rows={4}
