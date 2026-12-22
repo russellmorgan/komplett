@@ -1233,6 +1233,13 @@ textarea.title-input {
   background: var(--color-text);
   color: var(--color-on-text);
 }
+.shared-item {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-top: var(--gap-md);
+  border-top: 1px solid var(--color-border);
+}
 .shared-title {
   font-size: clamp(1.375rem, 3vw, 1.625rem);
   font-weight: 700;
@@ -1279,6 +1286,9 @@ textarea.title-input {
   padding: 0;
   border-color: var(--color-border);
   font-size: 1.375rem;
+}
+.shared-item .reaction-picker {
+  justify-self: stretch;
 }
 
 /* Settings */

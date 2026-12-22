@@ -34,6 +34,7 @@ describe("projectSharedTask", () => {
       completedAt: null,
       timesLeft: 1,
       reactions: [],
+      addedAt: 99,
       updatedAt: 99,
     });
   });
@@ -52,7 +53,7 @@ describe("projectSharedTask", () => {
     };
     expect(projectSharedTask(task({ completedAt: 9 }), prev, 2).reactions).toEqual([]);
   });
-  it("clears reactions when a different task becomes the accountability task", () => {
+  it("does not carry reactions over from a different task", () => {
     const prev: SharedTask = {
       ...projectSharedTask(task({}), null, 1),
       reactions: [{ emoji: "🔥", byUserId: "p", at: 7 }],

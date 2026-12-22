@@ -33,6 +33,13 @@ service cloud.firestore {
       allow read: if isOwner(uid) || mutualPartner();
       allow write: if isOwner(uid);
       allow update: if mutualPartner() && onlyReactions();
+
+      // One doc per accountability task. The single doc above is only for not-yet-updated apps.
+      match /tasks/{taskId} {
+        allow read: if isOwner(uid) || mutualPartner();
+        allow write: if isOwner(uid);
+        allow update: if mutualPartner() && onlyReactions();
+      }
     }
 
     match /tasks/{id} {

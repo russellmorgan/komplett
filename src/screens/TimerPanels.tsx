@@ -4,7 +4,7 @@ import { Avatar } from "../Avatar";
 import type { AuthUser } from "../data/auth";
 import { playDone } from "../data/chime";
 import { useSessions } from "../data/sessions";
-import { addSharedReaction, removeSharedReaction, useSharedTask } from "../data/shared";
+import { addSharedReaction, removeSharedReaction, useSharedTasks } from "../data/shared";
 import { addTask, updateTask, useTasks } from "../data/tasks";
 import { useTimerContext } from "../data/timer";
 import type { Panel } from "../data/timerView";
@@ -249,8 +249,8 @@ function PartnerPanel({ user, ...card }: PanelProps) {
   const partnerId = me?.partnerId ?? null;
   const partner = useUserDoc(partnerId);
   const mutual = partner?.partnerId === user.uid;
-  const mine = useSharedTask(user.uid);
-  const theirs = useSharedTask(mutual ? partnerId : null);
+  const mine = useSharedTasks(user.uid);
+  const theirs = useSharedTasks(mutual ? partnerId : null);
   const name = partner?.displayName ?? "No partner";
   return (
     <PanelCard
@@ -270,53 +270,52 @@ function PartnerPanel({ user, ...card }: PanelProps) {
       }
     >
       <div className="shared-line">
-        <span className="muted">{partner ? `${name}’s shared task` : "Their shared task"}</span>
+        <span className="muted">{partner ? `${name}’s shared tasks` : "Their shared tasks"}</span>
         {!partner ? (
           <Link to="/partner" className="muted underline">
             Choose a partner
           </Link>
         ) : !mutual ? (
           <span className="muted">They haven’t picked you back yet.</span>
-        ) : theirs ? (
-          <>
-            <strong className={theirs.completedAt !== null ? "struck" : undefined}>
-              {theirs.title}
+        ) : theirs?.length === 0 ? (
+          <span className="muted">No accountability tasks yet.</span>
+        ) : null}
+      </div>
+      {mutual &&
+        theirs?.map((task) => (
+          <div className="shared-line" key={task.taskId}>
+            <strong className={task.completedAt !== null ? "struck" : undefined}>
+              {task.title}
             </strong>
-            <span className={theirs.completedAt !== null ? "num done" : "num"}>
-              {status(theirs)}
-            </span>
+            <span className={task.completedAt !== null ? "num done" : "num"}>{status(task)}</span>
             <Reactions
-              reactions={theirs.reactions}
+              reactions={task.reactions}
               myUid={user.uid}
               onRemove={(at) =>
-                removeSharedReaction(partnerId as string, theirs, user.uid, at).catch(console.error)
+                removeSharedReaction(partnerId as string, task, user.uid, at).catch(console.error)
               }
             />
-          </>
-        ) : (
-          <span className="muted">No accountability task yet.</span>
-        )}
-      </div>
-      {mutual && theirs?.completedAt != null && (
-        <ReactionPicker
-          onReact={(emoji) =>
-            addSharedReaction(partnerId as string, theirs, user.uid, emoji).catch(console.error)
-          }
-        />
-      )}
+            {task.completedAt !== null && (
+              <ReactionPicker
+                onReact={(emoji) =>
+                  addSharedReaction(partnerId as string, task, user.uid, emoji).catch(console.error)
+                }
+              />
+            )}
+          </div>
+        ))}
       <div className="shared-line">
-        <span className="muted">Your shared task</span>
-        {mine ? (
-          <>
-            <strong className={mine.completedAt !== null ? "struck" : undefined}>
-              {mine.title}
-            </strong>
-            <span className={mine.completedAt !== null ? "num done" : "num"}>{status(mine)}</span>
-          </>
-        ) : (
-          <span className="muted">None yet. Set one from a task’s details.</span>
+        <span className="muted">Your shared tasks</span>
+        {mine?.length === 0 && (
+          <span className="muted">None yet. Add one from a task’s details.</span>
         )}
       </div>
+      {mine?.map((task) => (
+        <div className="shared-line" key={task.taskId}>
+          <strong className={task.completedAt !== null ? "struck" : undefined}>{task.title}</strong>
+          <span className={task.completedAt !== null ? "num done" : "num"}>{status(task)}</span>
+        </div>
+      ))}
     </PanelCard>
   );
 }

@@ -22,7 +22,8 @@ export type User = {
   email: string;
   photoURL: string | null;
   partnerId: string | null;
-  accountabilityTaskId: string | null;
+  accountabilityTaskIds?: string[]; // tasks shared with the partner
+  accountabilityTaskId?: string | null; // legacy single pick, read until the list is written
   settings: Settings;
   breakoutBest?: number; // break-time game high score; absent until the first game ends
 };
@@ -47,9 +48,14 @@ export function initialUser(profile: {
     email: profile.email,
     photoURL: profile.photoURL ?? null,
     partnerId: null,
-    accountabilityTaskId: null,
+    accountabilityTaskIds: [],
     settings: { focusMinutes: 25, breakMinutes: 5, soundEnabled: true },
   };
+}
+
+export function accountabilityIds(user: User | undefined): string[] {
+  if (user?.accountabilityTaskIds) return user.accountabilityTaskIds;
+  return user?.accountabilityTaskId ? [user.accountabilityTaskId] : [];
 }
 
 export function inboxListId(uid: string) {

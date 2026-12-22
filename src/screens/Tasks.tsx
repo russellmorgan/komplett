@@ -4,9 +4,10 @@ import type { AuthUser } from "../data/auth";
 import { playDone } from "../data/chime";
 import { useLists } from "../data/lists";
 import { useSessions } from "../data/sessions";
+import { shareTask, unshareTask, useSharedTasks } from "../data/shared";
 import { addTask, deleteTask, updateTask, useTasks } from "../data/tasks";
 import { useTimerContext } from "../data/timer";
-import { setAccountabilityTask, useUserDoc } from "../data/user";
+import { useUserDoc } from "../data/user";
 import { listColorCss } from "../domain/lists";
 import { completePatch } from "../domain/repeat";
 import { taskStats } from "../domain/sessions";
@@ -20,7 +21,7 @@ import {
   timesLeft,
   todayTasks,
 } from "../domain/tasks";
-import { inboxListId } from "../domain/user";
+import { accountabilityIds, inboxListId } from "../domain/user";
 import { fadeOut } from "../fade";
 import { Icon } from "../icons";
 import { Grip, useReorder } from "../reorder";
@@ -62,6 +63,7 @@ export function Tasks({
   const { pathname } = useLocation();
   const sessions = useSessions(user.uid);
   const me = useUserDoc(user.uid);
+  const shared = useSharedTasks(user.uid);
   const { state: timer, pending, startFocus } = useTimerContext();
   // ponytail: one pomodoro at a time; a running one has to finish or be stopped first.
   const startPomodoro = (task: Task) => {
@@ -366,8 +368,12 @@ export function Tasks({
           task={open}
           lists={lists}
           stats={taskStats(sessions, open.id)}
-          isAccountability={me?.accountabilityTaskId === open.id}
-          onSetAccountability={() => setAccountabilityTask(user.uid, open.id)}
+          isAccountability={accountabilityIds(me).includes(open.id)}
+          onToggleAccountability={() =>
+            accountabilityIds(me).includes(open.id)
+              ? unshareTask(user.uid, me, open.id)
+              : shareTask(user.uid, me, shared ?? [], open.id)
+          }
           onStart={() => startPomodoro(open)}
           onDelete={() => {
             setOpenId(null);

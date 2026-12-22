@@ -6,7 +6,7 @@ Personal to-do + pomodoro + accountability app for a handful of friends. Spec an
 
 | Term | Meaning | Not called |
 |---|---|---|
-| **User** | A signed-in person. Owns folders, lists, tasks, sessions, and one shared task. | account, member |
+| **User** | A signed-in person. Owns folders, lists, tasks, sessions, and shared tasks. | account, member |
 | **Task** | A unit of work with a title; optionally a due date, reminder, note, repeat rule. Always belongs to exactly one list. | todo, item |
 | **List** | A named, colored group of tasks. Optionally inside one folder. | project, category |
 | **Inbox** | The list auto-created on first sign-in. Cannot be deleted. | default list |
@@ -26,8 +26,8 @@ Personal to-do + pomodoro + accountability app for a handful of friends. Spec an
 | **Note** | On a task: plain-text reference. On a session: what was done (defaults to the task title). | description, comment |
 | **History** | Chronological list of sessions, headed by a totals summary (session count, focus time, tasks completed). | log, journal |
 | **Partner** | The one user you've picked for accountability. Picking is one-way; both must pick each other for mutual visibility. | buddy, friend |
-| **Accountability task** | The single task you've chosen to share with your partner. | shared task (see below), commitment |
-| **Shared task** | The projected document (`title`, `dueDate`, `completedAt`, `reactions`) your partner reads. Derived from the accountability task; never edited directly. | — |
+| **Accountability task** | A task you've chosen to share with your partner. You can have any number; together they are your accountability list. | shared task (see below), commitment |
+| **Shared task** | The projected document (`title`, `dueDate`, `completedAt`, `reactions`) your partner reads. One per accountability task, derived from it; never edited directly. | — |
 | **Reaction** | One emoji from a fixed set, left by a partner on a completed shared task. A user can leave any number, and remove any of their own. | like, kudos |
 | **Token** | A CSS custom property for color, font, spacing, or radius. All styling goes through tokens. | variable, theme value |
 | **Data module** | The only place Firebase is imported. Components use its hooks and functions. | repository, service |
@@ -36,8 +36,8 @@ Personal to-do + pomodoro + accountability app for a handful of friends. Spec an
 ## Invariants
 
 - Every task is in exactly one list; every list is in at most one folder; folders don't nest.
-- Only one accountability task per user; the shared task mirrors it and stays visible as done until replaced.
-- Reactions belong to one completion: cleared when the accountability task changes or when it is completed again.
+- Each accountability task has one shared task mirroring it. A done one stays visible until you stop sharing it or add another task to the list.
+- Reactions belong to one completion: cleared when the task stops being shared or is completed again.
 - A running timer lives in localStorage only; Firestore holds finished sessions.
 - Firebase stays on the Spark plan. Never Blaze, never a card on file.
 - `firebase/*` imports exist only in the data module (lint-enforced).

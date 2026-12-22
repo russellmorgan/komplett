@@ -20,7 +20,7 @@ const SECTIONS: [string, string[]][] = [
       "Tap the clock to start or pause a focus period, and stop to end it early. When focus ends, a break starts.",
       "After a focus, add a note about what you did and save it to History, or discard it. Sessions under a minute aren't saved.",
       "While the timer runs, a countdown shows in the header on every other screen. Tap it to get back.",
-      "Up next, Today and your partner's task sit beside the timer. Hide any of them with Show.",
+      "Up next, Today and your partner's tasks sit beside the timer. Hide any of them with Show.",
       "During a break you can play a quick brick-breaker game.",
     ],
   ],
@@ -40,8 +40,8 @@ const SECTIONS: [string, string[]][] = [
   [
     "Partner",
     [
-      "Choose a partner to keep each other on track. You both need to pick each other to see each other's task.",
-      "Share one task with your partner. When they finish theirs, you get an alert and can react with an emoji.",
+      "Choose a partner to keep each other on track. You both need to pick each other to see each other's tasks.",
+      "Share as many tasks as you like with your partner. When they finish one, you get an alert and can react with an emoji.",
     ],
   ],
   [

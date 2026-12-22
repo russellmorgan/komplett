@@ -1,4 +1,4 @@
-// The shared task is a projection of the accountability task that the partner reads. Pure.
+// A shared task is a projection of an accountability task that the partner reads. Pure.
 
 import { type Task, timesLeft } from "./tasks";
 
@@ -14,11 +14,12 @@ export type SharedTask = {
   completedAt: number | null;
   timesLeft?: number; // checks still needed; absent on old docs, means 1
   reactions: Reaction[];
+  addedAt: number; // keeps the list in the order tasks were shared
   updatedAt: number;
 };
 
 // Reactions belong to one completion: they survive edits to the same completed task and are
-// cleared when a different task takes over or the same task is completed again.
+// cleared when the same task is completed again.
 export function projectSharedTask(task: Task, prev: SharedTask | null, now: number): SharedTask {
   return {
     taskId: task.id,
@@ -28,6 +29,7 @@ export function projectSharedTask(task: Task, prev: SharedTask | null, now: numb
     timesLeft: timesLeft(task),
     reactions:
       prev?.taskId === task.id && prev.completedAt === task.completedAt ? prev.reactions : [],
+    addedAt: prev?.addedAt ?? now,
     updatedAt: now,
   };
 }

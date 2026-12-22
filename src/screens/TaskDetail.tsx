@@ -26,7 +26,7 @@ export function TaskDetail({
   lists,
   stats,
   isAccountability,
-  onSetAccountability,
+  onToggleAccountability,
   onStart,
   onDelete,
   onClose,
@@ -35,7 +35,7 @@ export function TaskDetail({
   lists: ReturnType<typeof useLists>;
   stats: { count: number; minutes: number };
   isAccountability: boolean;
-  onSetAccountability: () => void;
+  onToggleAccountability: () => void;
   onStart: () => void;
   onDelete: () => void;
   onClose: () => void;
@@ -99,12 +99,17 @@ export function TaskDetail({
           Start pomodoro
         </button>
         {isAccountability ? (
-          <span className="badge">
-            <Icon name="check" size={12} /> Shared with partner
-          </span>
+          <>
+            <span className="badge">
+              <Icon name="check" size={12} /> Shared with partner
+            </span>
+            <button type="button" className="link" onClick={onToggleAccountability}>
+              Stop sharing
+            </button>
+          </>
         ) : (
-          <button type="button" className="outline" onClick={onSetAccountability}>
-            Set as accountability task
+          <button type="button" className="outline" onClick={onToggleAccountability}>
+            Add to accountability list
           </button>
         )}
       </div>
